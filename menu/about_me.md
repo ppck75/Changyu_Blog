@@ -10,7 +10,7 @@
 <section class="language-section" id="about-language-ko" lang="ko">
 <div class="about-profile">
 <img class="about-profile-photo" src="img/changyu-park-profile.jpg" alt="박찬규 (Changyu Park)" width="425" height="567" />
-<p>저는 경희대학교에서 사회학과 미디어학을 전공하고 있는 학부생입니다. 2027년 2월 졸업을 앞두고 있으며, 졸업 후에는 대학원 석사과정에 진학하여 연구를 이어갈 계획입니다. 저는 정치 커뮤니케이션(Political Communication), AI 거버넌스(AI Governance), 국제정치(International Relations)에 관심이 있습니다. 방법론적으로는 대규모 데이터(Large-scale Data)와 계산적 방법론(Computational Methods)을 활용한 실증연구를 지향하며 특히, 자연어처리(NLP), 거대언어모델(LLM), 네트워크 분석(Network Analysis), 응용통계(Applied Statistics)에 관심을 두고 관련 이론과 방법론을 적극적으로 학습하고 있습니다.</p>
+<p>저는 경희대학교에서 사회학과 미디어학을 전공하고 있는 학부생입니다. 저는 정치 커뮤니케이션(Political Communication), AI 거버넌스(AI Governance), 국제정치(International Relations)에 관심이 있습니다. 방법론적으로는 대규모 데이터(Large-scale Data)와 계산적 방법론(Computational Methods)을 활용한 실증연구를 지향하며 특히, 자연어처리(NLP), 거대언어모델(LLM), 네트워크 분석(Network Analysis), 응용통계(Applied Statistics)에 관심을 두고 관련 이론과 방법론을 적극적으로 학습하고 있습니다.</p>
 </div>
 <hr class="about-divider" />
 <h3>Beyond Academia</h3>
@@ -22,7 +22,7 @@
 <section class="language-section" id="about-language-en" lang="en" hidden>
 <div class="about-profile">
 <img class="about-profile-photo" src="img/changyu-park-profile.jpg" alt="박찬규 (Changyu Park)" width="425" height="567" />
-<p>I am an undergraduate student majoring in Sociology and Media Studies at Kyung Hee University. I expect to graduate in February 2027 and plan to pursue a master's degree to continue my research. My research interests lie in political communication, AI governance, and international relations. Methodologically, I aim to conduct empirical research using large-scale data and computational methods. I am particularly interested in natural language processing (NLP), large language models (LLMs), network analysis, and applied statistics, and I am actively studying the theories and methods underlying these approaches.</p>
+<p>I am an undergraduate student majoring in Sociology and Media Studies at Kyung Hee University. My research interests lie in political communication, AI governance, and international relations. Methodologically, I aim to conduct empirical research using large-scale data and computational methods. I am particularly interested in natural language processing (NLP), large language models (LLMs), network analysis, and applied statistics, and I am actively studying the theories and methods underlying these approaches.</p>
 </div>
 <hr class="about-divider" />
 <h3>Beyond Academia</h3>
