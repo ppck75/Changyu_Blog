@@ -5,12 +5,13 @@ function convertIpynvToHtml(fileContent) {
     */
     const notebook = JSON.parse(fileContent);
     const cells = notebook.cells;
+    const readNotebookText = value => Array.isArray(value) ? value.join('') : (value ?? '');
     let htmlContent = '';
 
     cells.forEach(cell => {
         if (cell.cell_type === 'markdown') {
             // 마크다운 셀 처리
-            const markdownText = cell.source.join('');
+            const markdownText = readNotebookText(cell.source);
             const markdownTextConverted = convertSourceToImage(markdownText);
             const markdownTextConvertedImg = marked.parse(markdownTextConverted);
             // const markdownTextConverted = styleMarkdown('', markdownText);
@@ -20,7 +21,7 @@ function convertIpynvToHtml(fileContent) {
         } else if (cell.cell_type === 'code') {
             // 코드 셀 처리
             // 셀 안에 html 태그가 들어가는 경우가 있어서 이스케이프 처리
-            const codeText = escapeHtml(cell.source.join(''));
+            const codeText = escapeHtml(readNotebookText(cell.source));
             htmlContent += `<pre class="code-cell"><code class="language-python">${codeText}</code></pre>`;
 
             // 코드 출력 처리
@@ -30,24 +31,24 @@ function convertIpynvToHtml(fileContent) {
                     if (output.data || output.text) {
                         if (output.data) {
                             if (output.output_type === 'execute_result' || output.output_type === 'display_data' || output.output_type === 'stream') {
+                                // 기존 HTML 출력은 유지하고, 이미지는 대체 텍스트보다 먼저 선택한다.
                                 if (output.data['text/html']) {
                                     // <map object>가 들어오는 경우가 있어서 이스케이프 처리하지 않음
-                                    htmlContent += output.data['text/html'].join('');
-                                } else if (output.data['text/plain']) {
-                                    // pandas의 DataFrame이 들어오는 경우가 있어서 이스케이프 처리하지 않음
-                                    htmlContent += `<pre>${escapeHtml(output.data['text/plain'].join(''))}</pre>`;
+                                    htmlContent += readNotebookText(output.data['text/html']);
                                 } else if (output.data['image/png']) {
-                                    htmlContent += `<img src="data:image/png;base64,${output.data['image/png'].join('')}" alt="output image" />`;
+                                    htmlContent += `<img class="post-image" src="data:image/png;base64,${readNotebookText(output.data['image/png']).replace(/\s/g, '')}" alt="output image" />`;
                                 } else if (output.data['image/jpeg']) {
-                                    htmlContent += `<img src="data:image/jpeg;base64,${output.data['image/jpeg'].join('')}" alt="output image" />`;
+                                    htmlContent += `<img class="post-image" src="data:image/jpeg;base64,${readNotebookText(output.data['image/jpeg']).replace(/\s/g, '')}" alt="output image" />`;
+                                } else if (output.data['text/plain']) {
+                                    htmlContent += `<pre>${escapeHtml(readNotebookText(output.data['text/plain']))}</pre>`;
                                 }
                             }
                         }
                         if (output.text) {
-                            htmlContent += `<pre>${escapeHtml(output.text.join(''))}</pre>`;
+                            htmlContent += `<pre>${escapeHtml(readNotebookText(output.text))}</pre>`;
                         }
                     } else if (output.output_type === 'error') {
-                        htmlContent += `<pre class="error">${escapeHtml(output.traceback.join(''))}</pre>`;
+                        htmlContent += `<pre class="error">${escapeHtml(readNotebookText(output.traceback))}</pre>`;
                     }
                 });
             }
