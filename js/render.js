@@ -211,7 +211,7 @@ function createThumbnailNode({ src = "", label = "", alt = "", className = "" })
 
 function getHomeIntro(language = "ko") {
   const introductions = {
-    "ko": "자유롭게 탐색하고 기록하는 리서치 블로그입니다. 특정 주제에 국한되어 있지 않지만 주로 데이터 사이언스, 데이터 분석, AI, 커뮤니케이션, 기술 정책 관련 내용을 다룹니다.",
+    "ko": "자유롭게 탐색하고 기록하는 리서치 블로그입니다. 특정 주제에 국한되어 있지 않지만 주로 데이터 사이언스, 데이터 분석, AI, 커뮤니케이션, 기술 정책을 다룹니다.",
     "en": "This is a research blog where I follow my curiosity and write about what I learn. I cover a range of topics, with a focus on data science, data analysis, AI, communication, and technology policy."
 };
   return introductions[language] || introductions.ko;
