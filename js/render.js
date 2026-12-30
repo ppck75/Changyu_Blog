@@ -211,8 +211,8 @@ function createThumbnailNode({ src = "", label = "", alt = "", className = "" })
 
 function getHomeIntro(language = "ko") {
   const introductions = {
-    "ko": "학습과 연구의 과정을 기록하는 리서치 아카이브입니다. 최근에는 정치·국제관계·사회·기술에 관한 다양한 질문과 생각을 기록하고 있습니다. 또한, 데이터 사이언스와 계산사회과학의 이론 및 방법론, 관심 있는 학술논문을 꾸준히 기록해 왔습니다.",
-    "en": "This research archive documents my learning and research process. Recent entries explore questions and reflections on politics, international relations, society, and technology. I have also consistently documented theories and methods in data science and computational social science, along with academic papers of interest."
+    "ko": "자유롭게 탐색하고 기록하는 리서치 블로그입니다. 특정 주제에 국한되어 있지 않지만 주로 데이터 사이언스, 데이터 분석, AI, 커뮤니케이션, 기술 정책 관련 내용을 다룹니다.",
+    "en": "This is a research blog where I follow my curiosity and write about what I learn. I cover a range of topics, with a focus on data science, data analysis, AI, communication, and technology policy."
 };
   return introductions[language] || introductions.ko;
 }
