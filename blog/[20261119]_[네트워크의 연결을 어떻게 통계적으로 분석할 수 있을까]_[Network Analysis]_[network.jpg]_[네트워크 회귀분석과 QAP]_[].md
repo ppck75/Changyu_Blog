@@ -13,7 +13,7 @@ Gopal, I., Kim, T., Nakka, N., Boehmke, F. J., Harden, J. J., & Desmarais, B. A.
 
 Gopal et al.(2025)은 미국 주의원들의 Twitter 팔로우(Follower), 리트윗(Retweet), 멘션(Mention) 네트워크를 분석하여 의원 간 연결 형성과 관련되는 요인을 검토했다.
 
-이를 위해 \*\*Dyadic Regression(행위자 쌍 단위 회귀분석)\*\*과 \*\*QAP(Quadratic Assignment Procedure)\*\*를 결합했다.  
+이를 위해 **Dyadic Regression(행위자 쌍 단위 회귀분석)**과 **QAP(Quadratic Assignment Procedure)**를 결합했다.
 
 연구의 방법론적 절차는 크게 네 단계로 구분할 수 있다.
 
@@ -42,17 +42,17 @@ Gopal et al.(2025)은 미국 주의원들의 Twitter 팔로우(Follower), 리트
 | B  | 고졸   | 3,000 |
 | C  | 대학원졸 | 6,000 |
 
-반면 네트워크 회귀분석에서는 분석 단위를 개별 행위자가 아니라 \*\*두 행위자 사이의 관계(Dyad)\*\*로 설정할 수 있다.
+반면 네트워크 회귀분석에서는 분석 단위를 개별 행위자가 아니라 **두 행위자 사이의 관계(Dyad)**로 설정할 수 있다.
 
 Gopal et al.(2025)은 방향성이 있는 행위자 쌍(Directed Dyad)을 분석 단위로 사용했다.
 
 예를 들어 네 명의 의원 A, B, C, D 사이에 다음과 같은 팔로우 관계가 있다고 가정한다.
 
 ```text
-A ──────→ B
-↑         │ ↑
-│         ↓ │
-C ←───────  D
+A ─────→ B ←───── D
+↑        │
+│        ↓
+└─────── C
 ```
 
 그림의 연결을 관계별로 명시하면 다음과 같다.
@@ -75,9 +75,9 @@ D → B
 
 각 행은 연결을 보내는 의원(Sender), 각 열은 연결을 받는 의원(Receiver)을 의미한다.
 
-- `Y_AB = 1`: A가 B를 팔로우한다.
-- `Y_BA = 0`: B는 A를 팔로우하지 않는다.
-- `Y_BC = 1`: B가 C를 팔로우한다.
+- $Y_{AB} = 1$: A가 B를 팔로우한다.
+- $Y_{BA} = 0$: B는 A를 팔로우하지 않는다.
+- $Y_{BC} = 1$: B가 C를 팔로우한다.
 
 따라서 A→B와 B→A는 서로 다른 관측치다.
 
@@ -87,9 +87,9 @@ D → B
 
 자기 자신과의 연결을 제외하면 방향성 네트워크에서 가능한 행위자 쌍의 수는 다음과 같다.
 
-[
-N\_{\text{dyads}}=n(n-1)
-]
+$$
+N_{\text{dyads}} = n(n-1)
+$$
 
 네 명의 의원이 있다면 12개의 방향성 있는 행위자 쌍이 존재한다.
 
@@ -97,9 +97,9 @@ Gopal et al.(2025)은 총 4,108명의 주의원 계정을 분석했다.
 
 따라서 모든 가능한 방향성 있는 관계를 고려하면 다음과 같다.
 
-[
-4,108\times4,107=16,871,556
-]
+$$
+4{,}108 \times 4{,}107 = 16{,}871{,}556
+$$
 
 약 1,687만 개의 가능한 의원 쌍이 존재하는 것이다.
 
@@ -159,21 +159,23 @@ Node-level 변수는 각 의원이 가진 특성이다.
 
 Dyad-level 변수는 두 의원의 속성을 비교해서 구성하는 변수다.
 
-대표적인 예가 \*\*Same Party(정당 유사성)\*\*다.
+대표적인 예가 **Same Party(정당 유사성)**다.
 
-[
-SameParty\_{ij}=
+<div>
+$$
+\text{SameParty}_{ij} =
 \begin{cases}
-1 & Party_i=Party_j\\
-0 & Party_i\neq Party_j
+1 & \text{if } \text{Party}_i = \text{Party}_j \\
+0 & \text{if } \text{Party}_i \neq \text{Party}_j
 \end{cases}
-]
+$$
+</div>
 
 두 의원이 같은 정당에 속하면 1, 다른 정당에 속하면 0으로 코딩한다.
 
 같은 방식으로 성별, 인종, 소속 주, 상·하원의 유사성을 측정할 수 있다.
 
-이러한 변수는 네트워크 연구에서 중요한 개념인 \*\*Homophily(동질성 선호)\*\*를 분석하는 데 활용된다.
+이러한 변수는 네트워크 연구에서 중요한 개념인 **Homophily(동질성 선호)**를 분석하는 데 활용된다.
 
 Homophily는 유사한 속성을 가진 행위자들끼리 연결되는 경향을 의미한다.
 
@@ -211,16 +213,16 @@ Gopal et al.(2025)은 세 가지 네트워크에 서로 다른 회귀모형을 �
 
 팔로우 관계는 존재하거나 존재하지 않는 이진변수다.
 
-[
-Y\_{ij}^{Follow}\in{0,1}
-]
+$$
+Y_{ij}^{\text{Follow}} \in \lbrace 0, 1 \rbrace
+$$
 
 따라서 로지스틱 회귀모형을 사용한다.
 
-[
-\log\left(\frac{P(Y\_{ij}=1)}{1-P(Y\_{ij}=1)}\right)
-\=\beta_0+\beta_1SameParty\_{ij}+\cdots
-]
+$$
+\log\left(\frac{P(Y_{ij}=1)}{1-P(Y_{ij}=1)}\right)
+= \beta_0 + \beta_1 \text{SameParty}_{ij} + \cdots
+$$
 
 여기서 `SameParty`의 계수가 양수라면 다른 조건이 동일할 때 같은 정당 소속 의원 간에 팔로우 관계가 존재할 오즈가 더 높다는 의미다.
 
@@ -228,7 +230,7 @@ Y\_{ij}^{Follow}\in{0,1}
 
 주의할 점은 로지스틱 회귀계수 자체가 확률의 증가량을 나타내지 않는다는 것이다.
 
-회귀계수를 지수화한 `exp(β)`가 오즈비(Odds Ratio)가 된다.
+회귀계수를 지수화한 $\exp(\beta)$가 오즈비(Odds Ratio)가 된다.
 
 ### 4.2 Retweet / Mention Network: OLS Regression
 
@@ -238,11 +240,15 @@ Y\_{ij}^{Follow}\in{0,1}
 
 따라서 다음과 같은 선형회귀모형을 사용할 수 있다.
 
-[
-Y\_{ij}^{Retweet}
-\=\beta_0+\beta_1SameParty\_{ij}
-+\beta_2SameGender\_{ij}+\cdots+\epsilon\_{ij}
-]
+<div>
+$$
+\begin{aligned}
+Y_{ij}^{\text{Retweet}}
+&= \beta_0 + \beta_1 \text{SameParty}_{ij} \\
+&\quad + \beta_2 \text{SameGender}_{ij} + \cdots + \epsilon_{ij}
+\end{aligned}
+$$
+</div>
 
 예를 들어 `SameParty`의 회귀계수가 2라면, 다른 조건이 동일할 때 같은 정당 소속 의원 쌍의 예측 리트윗 횟수가 다른 정당 의원 쌍보다 평균 2회 많다는 의미다.
 
@@ -264,7 +270,7 @@ Gopal et al.(2025)은 OLS와 QAP를 사용했지만, 본문에서 대안적인 �
 
 ## 5. Network Dependence: 일반 회귀분석에서 무엇이 문제가 되는가?
 
-네트워크 자료를 분석할 때 중요한 문제 중 하나는 \*\*Network Dependence(네트워크 의존성)\*\*다.
+네트워크 자료를 분석할 때 중요한 문제 중 하나는 **Network Dependence(네트워크 의존성)**다.
 
 일반적인 회귀분석에서는 통계적 추론을 위해 오차항 간 독립성 또는 이에 상응하는 적절한 공분산 가정이 필요하다.
 
@@ -348,7 +354,7 @@ Gopal et al.(2025)이 Dorff and Ward(2013)를 인용하면서 언급한 네트�
 
 ### 6.1 QAP의 기본 개념
 
-\*\*QAP(Quadratic Assignment Procedure)\*\*는 네트워크 행렬의 노드를 재배열하는 순열검정(Permutation Test)에 기반한 통계적 추론 방법이다.
+**QAP(Quadratic Assignment Procedure)**는 네트워크 행렬의 노드를 재배열하는 순열검정(Permutation Test)에 기반한 통계적 추론 방법이다.
 
 일반적인 회귀분석에서는 추정된 회귀계수와 표준오차를 이용하여 p-value를 계산한다.
 
@@ -382,9 +388,9 @@ QAP의 기본적인 절차는 다음과 같다.
 
 예를 들어 동일 정당 여부를 나타내는 `SameParty`의 회귀계수가 0.8이라고 가정한다.
 
-[
-\hat{\beta}\_{observed}=0.8
-]
+$$
+\hat{\beta}_{\text{observed}} = 0.8
+$$
 
 이는 실제 데이터에서 관찰된 회귀계수다.
 
@@ -394,15 +400,15 @@ QAP의 기본적인 절차는 다음과 같다.
 
 QAP의 기본형에서는 네트워크 행렬의 행과 열을 동일한 순서로 함께 재배열한다.
 
-[
-Y^{\*}=PYP^{T}
-]
+$$
+Y^{\ast} = PYP^{T}
+$$
 
 여기서 각 기호의 의미는 다음과 같다.
 
-- `Y`: 원래 네트워크 행렬
-- `P`: 노드 순서를 바꾸는 순열행렬
-- `Y*`: 재배열된 네트워크 행렬
+- $Y$: 원래 네트워크 행렬
+- $P$: 노드 순서를 바꾸는 순열행렬
+- $Y^{\ast}$: 재배열된 네트워크 행렬
 
 중요한 것은 개별 연결을 무작위로 새롭게 생성하는 것이 아니라는 점이다.
 
@@ -426,9 +432,9 @@ Y^{\*}=PYP^{T}
 
 실제로 관찰된 회귀계수의 절댓값보다 같거나 더 극단적인 값이 14번 나타났다면, 단순화한 양측 순열 p-value는 다음과 같이 계산할 수 있다.
 
-[
-p=\frac{14+1}{999+1}=0.015
-]
+$$
+p = \frac{14+1}{999+1} = 0.015
+$$
 
 이 경우 p-value는 0.015이므로 일반적인 5% 유의수준에서 귀무가설을 기각한다.
 
@@ -442,7 +448,7 @@ QAP와 MRQAP는 관련된 방법이지만 정확하게 같은 의미는 아니�
 
 **QAP**는 기본적으로 두 관계행렬 사이의 연관성을 평가하는 순열검정 방식이다.
 
-반면 \*\*MRQAP(Multiple Regression Quadratic Assignment Procedure)\*\*는 여러 설명변수를 포함한 회귀모형에서 회귀계수의 유의성을 검정하는 접근이다.
+반면 **MRQAP(Multiple Regression Quadratic Assignment Procedure)**는 여러 설명변수를 포함한 회귀모형에서 회귀계수의 유의성을 검정하는 접근이다.
 
 MRQAP에는 여러 변형이 존재한다.
 
@@ -502,14 +508,16 @@ Gopal et al.(2025)의 Figure 4에서는 팔로우 네트워크에 대한 회귀�
 
 이러한 상호작용 모형의 기본 구조를 단순화하면 다음과 같다.
 
-[
+<div>
+$$
 \begin{aligned}
-\operatorname{logit}(p\_{ij})={}&\beta_0\\
-&+\beta_1(SameParty\_{ij}\times SameState\_{ij})\\
-&+\beta_2(SameParty\_{ij}\times DifferentState\_{ij})\\
-&+\cdots
+\operatorname{logit}(p_{ij}) ={}& \beta_0 \\
+&+ \beta_1(\text{SameParty}_{ij} \times \text{SameState}_{ij}) \\
+&+ \beta_2(\text{SameParty}_{ij} \times \text{DifferentState}_{ij}) \\
+&+ \cdots
 \end{aligned}
-]
+$$
+</div>
 
 실제 연구에서는 이외에도 다양한 의원 속성과 관계적 설명변수가 포함된다.
 
@@ -547,11 +555,11 @@ Gopal et al.(2025)은 각주 4에서 QAP와 같은 순열 기반 방법으로는
 
 **Dyadic Regression + QAP**는 특정 속성이 행위자 간 연결과 어떤 관계를 갖는지 분석하는 데 적합하다.
 
-\*\*ERGM(Exponential Random Graph Model)\*\*은 행위자 속성뿐 아니라 상호성이나 삼각적 폐쇄처럼 네트워크 내부에서 발생하는 구조적 메커니즘을 모형에 직접 포함할 수 있다.
+**ERGM(Exponential Random Graph Model)**은 행위자 속성뿐 아니라 상호성이나 삼각적 폐쇄처럼 네트워크 내부에서 발생하는 구조적 메커니즘을 모형에 직접 포함할 수 있다.
 
-\*\*SAOM(Stochastic Actor-Oriented Model)\*\*은 여러 시점에서 관찰된 네트워크를 이용하여 연결의 생성과 소멸, 행위자 행동의 변화를 분석한다.
+**SAOM(Stochastic Actor-Oriented Model)**은 여러 시점에서 관찰된 네트워크를 이용하여 연결의 생성과 소멸, 행위자 행동의 변화를 분석한다.
 
-\*\*REM(Relational Event Model)\*\*은 사건의 발생 시각과 순서를 이용하여 행위자 간 상호작용이 어떤 조건에서 발생하는지 분석한다.
+**REM(Relational Event Model)**은 사건의 발생 시각과 순서를 이용하여 행위자 간 상호작용이 어떤 조건에서 발생하는지 분석한다.
 
 이 방법들은 서로 완전히 배타적인 접근이 아니다. 분석 대상이 정적인 연결인지, 네트워크 구조인지, 시간에 따른 관계 변화인지, 개별 상호작용 사건인지에 따라 선택할 수 있다.
 
