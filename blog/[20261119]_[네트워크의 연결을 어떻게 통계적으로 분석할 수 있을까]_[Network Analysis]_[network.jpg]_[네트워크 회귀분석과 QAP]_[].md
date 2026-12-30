@@ -13,7 +13,7 @@ Gopal, I., Kim, T., Nakka, N., Boehmke, F. J., Harden, J. J., & Desmarais, B. A.
 
 Gopal et al.(2025)은 미국 주의원들의 Twitter 팔로우(Follower), 리트윗(Retweet), 멘션(Mention) 네트워크를 분석하여 의원 간 연결 형성과 관련되는 요인을 검토했다.
 
-이를 위해 **Dyadic Regression(행위자 쌍 단위 회귀분석)**과 **QAP(Quadratic Assignment Procedure)**를 결합했다.
+이를 위해 <strong>Dyadic Regression(행위자 쌍 단위 회귀분석)</strong>과 <strong>QAP(Quadratic Assignment Procedure)</strong>를 결합했다.
 
 연구의 방법론적 절차는 크게 네 단계로 구분할 수 있다.
 
@@ -42,7 +42,7 @@ Gopal et al.(2025)은 미국 주의원들의 Twitter 팔로우(Follower), 리트
 | B  | 고졸   | 3,000 |
 | C  | 대학원졸 | 6,000 |
 
-반면 네트워크 회귀분석에서는 분석 단위를 개별 행위자가 아니라 **두 행위자 사이의 관계(Dyad)**로 설정할 수 있다.
+반면 네트워크 회귀분석에서는 분석 단위를 개별 행위자가 아니라 <strong>두 행위자 사이의 관계(Dyad)</strong>로 설정할 수 있다.
 
 Gopal et al.(2025)은 방향성이 있는 행위자 쌍(Directed Dyad)을 분석 단위로 사용했다.
 
@@ -159,7 +159,7 @@ Node-level 변수는 각 의원이 가진 특성이다.
 
 Dyad-level 변수는 두 의원의 속성을 비교해서 구성하는 변수다.
 
-대표적인 예가 **Same Party(정당 유사성)**다.
+대표적인 예가 <strong>Same Party(정당 유사성)</strong>다.
 
 <div>
 $$
@@ -175,7 +175,7 @@ $$
 
 같은 방식으로 성별, 인종, 소속 주, 상·하원의 유사성을 측정할 수 있다.
 
-이러한 변수는 네트워크 연구에서 중요한 개념인 **Homophily(동질성 선호)**를 분석하는 데 활용된다.
+이러한 변수는 네트워크 연구에서 중요한 개념인 <strong>Homophily(동질성 선호)</strong>를 분석하는 데 활용된다.
 
 Homophily는 유사한 속성을 가진 행위자들끼리 연결되는 경향을 의미한다.
 
@@ -270,7 +270,7 @@ Gopal et al.(2025)은 OLS와 QAP를 사용했지만, 본문에서 대안적인 �
 
 ## 5. Network Dependence: 일반 회귀분석에서 무엇이 문제가 되는가?
 
-네트워크 자료를 분석할 때 중요한 문제 중 하나는 **Network Dependence(네트워크 의존성)**다.
+네트워크 자료를 분석할 때 중요한 문제 중 하나는 <strong>Network Dependence(네트워크 의존성)</strong>다.
 
 일반적인 회귀분석에서는 통계적 추론을 위해 오차항 간 독립성 또는 이에 상응하는 적절한 공분산 가정이 필요하다.
 
@@ -354,7 +354,7 @@ Gopal et al.(2025)이 Dorff and Ward(2013)를 인용하면서 언급한 네트�
 
 ### 6.1 QAP의 기본 개념
 
-**QAP(Quadratic Assignment Procedure)**는 네트워크 행렬의 노드를 재배열하는 순열검정(Permutation Test)에 기반한 통계적 추론 방법이다.
+<strong>QAP(Quadratic Assignment Procedure)</strong>는 네트워크 행렬의 노드를 재배열하는 순열검정(Permutation Test)에 기반한 통계적 추론 방법이다.
 
 일반적인 회귀분석에서는 추정된 회귀계수와 표준오차를 이용하여 p-value를 계산한다.
 
@@ -448,7 +448,7 @@ QAP와 MRQAP는 관련된 방법이지만 정확하게 같은 의미는 아니�
 
 **QAP**는 기본적으로 두 관계행렬 사이의 연관성을 평가하는 순열검정 방식이다.
 
-반면 **MRQAP(Multiple Regression Quadratic Assignment Procedure)**는 여러 설명변수를 포함한 회귀모형에서 회귀계수의 유의성을 검정하는 접근이다.
+반면 <strong>MRQAP(Multiple Regression Quadratic Assignment Procedure)</strong>는 여러 설명변수를 포함한 회귀모형에서 회귀계수의 유의성을 검정하는 접근이다.
 
 MRQAP에는 여러 변형이 존재한다.
 
@@ -555,11 +555,11 @@ Gopal et al.(2025)은 각주 4에서 QAP와 같은 순열 기반 방법으로는
 
 **Dyadic Regression + QAP**는 특정 속성이 행위자 간 연결과 어떤 관계를 갖는지 분석하는 데 적합하다.
 
-**ERGM(Exponential Random Graph Model)**은 행위자 속성뿐 아니라 상호성이나 삼각적 폐쇄처럼 네트워크 내부에서 발생하는 구조적 메커니즘을 모형에 직접 포함할 수 있다.
+<strong>ERGM(Exponential Random Graph Model)</strong>은 행위자 속성뿐 아니라 상호성이나 삼각적 폐쇄처럼 네트워크 내부에서 발생하는 구조적 메커니즘을 모형에 직접 포함할 수 있다.
 
-**SAOM(Stochastic Actor-Oriented Model)**은 여러 시점에서 관찰된 네트워크를 이용하여 연결의 생성과 소멸, 행위자 행동의 변화를 분석한다.
+<strong>SAOM(Stochastic Actor-Oriented Model)</strong>은 여러 시점에서 관찰된 네트워크를 이용하여 연결의 생성과 소멸, 행위자 행동의 변화를 분석한다.
 
-**REM(Relational Event Model)**은 사건의 발생 시각과 순서를 이용하여 행위자 간 상호작용이 어떤 조건에서 발생하는지 분석한다.
+<strong>REM(Relational Event Model)</strong>은 사건의 발생 시각과 순서를 이용하여 행위자 간 상호작용이 어떤 조건에서 발생하는지 분석한다.
 
 이 방법들은 서로 완전히 배타적인 접근이 아니다. 분석 대상이 정적인 연결인지, 네트워크 구조인지, 시간에 따른 관계 변화인지, 개별 상호작용 사건인지에 따라 선택할 수 있다.
 
